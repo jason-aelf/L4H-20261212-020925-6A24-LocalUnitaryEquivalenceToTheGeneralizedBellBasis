@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two factors are both $\\mathbb C^d$. The basis index set is $I_d=\\{0,\\ldots,d-1\\}^2$.",
+      "id": "dimension_and_labels",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    let bell : (Fin d × Fin d) → Fin d → Fin d → ℂ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $d$, write $\\omega_d=\\exp(2\\pi i/d)$. The generalized Bell basis from the paper consists of the vectors\n$$\n\\lvert B_{jk}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega_d^{mk}\n\\lvert m\\rangle\\otimes\\lvert (m+j)\\bmod d\\rangle,\\qquad 0\\le j,k<d.\n$$",
+      "id": "generalized_bell_definition",
+      "lean_fragment": "    let bell : (Fin d × Fin d) → Fin d → Fin d → ℂ :=\n      fun k a b =>\n        if b.val = (a.val + k.1.val) % d then\n          (Complex.ofReal (Real.sqrt (d : ℝ)))⁻¹ *\n            Complex.exp\n              (Complex.I * (2 * Complex.ofReal Real.pi / (d : ℂ)) *\n                (a.val : ℂ) * (k.2.val : ℂ))\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every orthonormal basis $(\\lvert\\psi_s\\rangle)_{s\\in I_d}$ of maximally entangled states",
+      "id": "orthonormal_basis",
+      "lean_fragment": "    ∀ basis : (Fin d × Fin d) → Fin d → Fin d → ℂ,\n      (∀ i j, Finset.univ.sum (fun a =>\n        Finset.univ.sum (fun b => star (basis i a b) * basis j a b)) =\n        (if i = j then 1 else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A unit vector $\\lvert\\psi_s\\rangle$ is maximally entangled when its reduced density matrix on the first factor is the normalized identity, $\\operatorname{Tr}_2(\\lvert\\psi_s\\rangle\\langle\\psi_s\\rvert)=I/d$.",
+      "id": "maximal_entanglement",
+      "lean_fragment": "      (∀ i a otherRow, Finset.univ.sum (fun b => basis i a b * star (basis i otherRow b)) =\n        (if a = otherRow then (d : ℂ)⁻¹ else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit local unitaries $U,V$ on the two factors",
+      "id": "local_unitary_witnesses",
+      "lean_fragment": "    let isUnitary : Matrix (Fin d) (Fin d) ℂ → Prop :=\n      fun U => Matrix.conjTranspose U * U = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every orthonormal basis $(\\lvert\\psi_s\\rangle)_{s\\in I_d}$ of maximally entangled states admit local unitaries $U,V$ on the two factors, a permutation $\\sigma$ of $I_d$, and phases $(\\lambda_s)_{s\\in I_d}$ with $|\\lambda_s|=1$ such that\n$$\n(U\\otimes V)\\lvert\\psi_s\\rangle=\\lambda_s\\lvert B_{\\sigma(s)}\\rangle\n\\qquad\\text{for every }s\\in I_d?\n$$\nThe same pair of unitaries must act on the entire basis. The appendix proves the case of two qubits. The question is whether the assertion holds in every equal local dimension.",
+      "id": "common_action_relabeling_and_phases",
+      "lean_fragment": "      ∃ (U V : Matrix (Fin d) (Fin d) ℂ)\n        (relabel : Equiv.Perm (Fin d × Fin d)) (phase : (Fin d × Fin d) → ℂ),\n        isUnitary U ∧ isUnitary V ∧\n          (∀ i, Complex.normSq (phase i) = 1) ∧\n          ∀ i a b, Finset.univ.sum (fun x =>\n            Finset.univ.sum (fun y => U a x * V b y * basis i x y)) =\n            phase i * bell (relabel i) a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eab5ad8aba44e625f14b878dbc2c000fc8a5d7a7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether one unitary on each subsystem sends an entire orthonormal basis of maximally entangled vectors to the paper’s generalized Bell basis, allowing a bijective relabeling and a unit phase for each vector.",
+      "credit": "Margherita Zuppardo, Ray Ganardi, Marek Miller, Somshubhro Bandyopadhyay and Tomasz Paterek pose the general question in the first arXiv version. They give a proof for two qubits in Appendix Lemma One and cite Bennett and colleagues for the generalized Bell basis.",
+      "motivation": "The paper reduces two qubit measurements in maximally entangled bases to a standard Bell measurement. The authors ask whether the same reduction extends to every common local dimension.",
+      "statement": "For a positive integer $d$, write $\\omega_d=\\exp(2\\pi i/d)$. The generalized Bell basis from the paper consists of the vectors\n$$\n\\lvert B_{jk}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega_d^{mk}\n\\lvert m\\rangle\\otimes\\lvert (m+j)\\bmod d\\rangle,\\qquad 0\\le j,k<d.\n$$\nDoes every orthonormal basis $(\\lvert\\psi_s\\rangle)_{s\\in I_d}$ of maximally entangled states admit local unitaries $U,V$ on the two factors, a permutation $\\sigma$ of $I_d$, and phases $(\\lambda_s)_{s\\in I_d}$ with $|\\lambda_s|=1$ such that\n$$\n(U\\otimes V)\\lvert\\psi_s\\rangle=\\lambda_s\\lvert B_{\\sigma(s)}\\rangle\n\\qquad\\text{for every }s\\in I_d?\n$$\nThe same pair of unitaries must act on the entire basis. The appendix proves the case of two qubits. The question is whether the assertion holds in every equal local dimension.",
+      "title": "Is every maximally entangled basis locally unitarily equivalent to the generalized Bell basis?"
+    },
+    "zh": {
+      "contribution": "命题询问是否总能在两个子系统上各选一个酉变换，用同一对变换将整组最大纠缠标准正交基化为原文的广义 Bell 基。允许对标签作双射重排，并给每个向量乘上各自的单位模相位。",
+      "credit": "Margherita Zuppardo、Ray Ganardi、Marek Miller、Somshubhro Bandyopadhyay 和 Tomasz Paterek 在预印本第一版提出一般问题，在附录引理一给出两量子比特的证明，并在介绍广义 Bell 基时引用 Bennett 等人的工作。",
+      "motivation": "论文把两量子比特的最大纠缠基测量化为标准 Bell 基测量。作者进一步询问，当两个子系统的局域维数相同且任意时，是否总能作同样的化约。",
+      "statement": "对正整数 $d$，记 $\\omega_d=\\exp(2\\pi i/d)$。原文的广义 Bell 基由下列向量组成\n$$\n\\lvert B_{jk}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega_d^{mk}\n\\lvert m\\rangle\\otimes\\lvert (m+j)\\bmod d\\rangle,\\qquad 0\\le j,k<d.\n$$\n对任意由最大纠缠纯态组成的标准正交基 $(\\lvert\\psi_s\\rangle)_{s\\in I_d}$，是否存在分别作用于两个子系统的局部酉变换 $U,V$、指标集 $I_d$ 上的置换 $\\sigma$，以及满足 $|\\lambda_s|=1$ 的相位 $(\\lambda_s)_{s\\in I_d}$，使下式对每个 $s\\in I_d$ 都成立？\n$$\n(U\\otimes V)\\lvert\\psi_s\\rangle=\\lambda_s\\lvert B_{\\sigma(s)}\\rangle\n$$\n同一对局部酉变换作用于整组基向量。原文附录证明了两量子比特情形。所问是该命题是否在所有等局域维数下成立。",
+      "title": "每组最大纠缠基都与广义 Bell 基局部酉等价吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-020925-6A24-LocalUnitaryEquivalenceToTheGeneralizedBellBasis",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is outside the source domain. Dimension one gives a single unit vector up to phase. Dimension two agrees with Appendix Lemma One, with the same Bell basis up to relabeling and phases.",
+    "correspondence": {
+      "conclusion": "There is one unitary on each factor, one permutation of all labels and a unit modulus phase for each input vector. The coordinate equalities apply to every vector after making those choices.",
+      "correspondence": "The Bell amplitudes reproduce Equation Six. The sums in the conclusion expand the action on both factors and the relabeling and phases implement equivalence of the rank one measurement projectors.",
+      "definitions": "The displayed basis uses the inverse square root of the dimension, the positive exponential angle for the root of unity and a cyclic shift on the second factor. Finite row sums express the first reduced density.",
+      "hypotheses": "Both factors are complex Hilbert spaces of the same positive finite dimension. The input family is orthonormal at full cardinality and each vector has the normalized identity as its first reduced state.",
+      "reviewer": "site-review-gI-YDuerpbjXdXOqlb4PTm9H--3WsR4-iba1QNrlII0",
+      "scope": "The target registers the affirmative universal proposition tested by the question. The appendix resolves the two qubit case. The separate question about two qubit negativity concerns the value of a measurement optimization.",
+      "source_statement": "The last sentence of Section One, subsection B of the first arXiv version asks whether any maximally entangled basis can be transformed by local unitaries to the basis in Equation Six."
+    },
+    "dependencies": "Equation One gives the projectors, Equation Six gives the equal dimension Bell family and Appendix Lemma One supplies the coefficient and phase conventions. The representation in Lean uses Mathlib finite sums, complex numbers and matrices.",
+    "domains": "The dimension ranges over positive natural numbers. Labels are ordered pairs of finite indices and the vector amplitudes and phases are complex numbers.",
+    "nonvacuity": "The generalized Bell family supplies admissible input bases in every positive dimension, since the cyclic shifts and root of unity phases give orthonormality and each reduced density is the normalized identity.",
+    "preparer": "site-publication-eab5ad8aba44e625f14b878dbc2c000fc8a5d7a7",
+    "reviewer": "site-review-gI-YDuerpbjXdXOqlb4PTm9H--3WsR4-iba1QNrlII0",
+    "source_sha256": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd",
+    "target_digest": "c8e86982c21ab303bc083eacdfe86629d5161784a25ee448be95a62dd3cac612"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Margherita Zuppardo",
+      "Ray Ganardi",
+      "Marek Miller",
+      "Somshubhro Bandyopadhyay",
+      "Tomasz Paterek"
+    ],
+    "locator": "Page two of the first arXiv version, Section One, subsection B, final sentence after Equation Six.",
+    "path": "README.md",
+    "prior_credit": "Zuppardo, Ganardi, Miller, Bandyopadhyay, and Paterek give the generalized Bell basis in Equation Six. Their Appendix Lemma One proves local unitary equivalence for two qubits, with basis-vector phases immaterial to the measurement projectors.",
+    "revision": "eab5ad8aba44e625f14b878dbc2c000fc8a5d7a7",
+    "sha256": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd"
+  },
+  "source_digest": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd",
+  "sources": {
+    "README.md": {
+      "sha256": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    let bell : (Fin d × Fin d) → Fin d → Fin d → ℂ :=\n      fun k a b =>\n        if b.val = (a.val + k.1.val) % d then\n          (Complex.ofReal (Real.sqrt (d : ℝ)))⁻¹ *\n            Complex.exp\n              (Complex.I * (2 * Complex.ofReal Real.pi / (d : ℂ)) *\n                (a.val : ℂ) * (k.2.val : ℂ))\n        else 0\n    let isUnitary : Matrix (Fin d) (Fin d) ℂ → Prop :=\n      fun U => Matrix.conjTranspose U * U = 1\n    ∀ basis : (Fin d × Fin d) → Fin d → Fin d → ℂ,\n      (∀ i j, Finset.univ.sum (fun a =>\n        Finset.univ.sum (fun b => star (basis i a b) * basis j a b)) =\n        (if i = j then 1 else 0)) →\n      (∀ i a otherRow, Finset.univ.sum (fun b => basis i a b * star (basis i otherRow b)) =\n        (if a = otherRow then (d : ℂ)⁻¹ else 0)) →\n      ∃ (U V : Matrix (Fin d) (Fin d) ℂ)\n        (relabel : Equiv.Perm (Fin d × Fin d)) (phase : (Fin d × Fin d) → ℂ),\n        isUnitary U ∧ isUnitary V ∧\n          (∀ i, Complex.normSq (phase i) = 1) ∧\n          ∀ i a b, Finset.univ.sum (fun x =>\n            Finset.univ.sum (fun y => U a x * V b y * basis i x y)) =\n            phase i * bell (relabel i) a b\n",
+    "state": "preparing",
+    "target_digest": "c8e86982c21ab303bc083eacdfe86629d5161784a25ee448be95a62dd3cac612"
+  },
+  "target_id": "proposition"
+}
