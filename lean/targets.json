@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-020925-6A24-LocalUnitaryEquivalenceToTheGeneralizedBellBasis",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $d$, write $\\omega_d=\\exp(2\\pi i/d)$. The generalized Bell basis from the paper consists of the vectors\n$$\n\\lvert B_{jk}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega_d^{mk}\n\\lvert m\\rangle\\otimes\\lvert (m+j)\\bmod d\\rangle,\\qquad 0\\le j,k<d.\n$$\nDoes every orthonormal basis $(\\lvert\\psi_s\\rangle)_{s\\in I_d}$ of maximally entangled states admit local unitaries $U,V$ on the two factors, a permutation $\\sigma$ of $I_d$, and phases $(\\lambda_s)_{s\\in I_d}$ with $|\\lambda_s|=1$ such that\n$$\n(U\\otimes V)\\lvert\\psi_s\\rangle=\\lambda_s\\lvert B_{\\sigma(s)}\\rangle\n\\qquad\\text{for every }s\\in I_d?\n$$\nThe same pair of unitaries must act on the entire basis. The appendix proves the case of two qubits. The question is whether the assertion holds in every equal local dimension.",
+          "title": "Is every maximally entangled basis locally unitarily equivalent to the generalized Bell basis?",
+          "value": "The question tests whether one canonical basis represents all projective measurements in maximally entangled bases under local unitary changes of coordinates. It identifies the scope of the reduction used in the paper for two qubits."
+        },
+        "zh": {
+          "statement": "对正整数 $d$，记 $\\omega_d=\\exp(2\\pi i/d)$。原文的广义 Bell 基由下列向量组成\n$$\n\\lvert B_{jk}\\rangle=\\frac{1}{\\sqrt d}\\sum_{m=0}^{d-1}\\omega_d^{mk}\n\\lvert m\\rangle\\otimes\\lvert (m+j)\\bmod d\\rangle,\\qquad 0\\le j,k<d.\n$$\n对任意由最大纠缠纯态组成的标准正交基 $(\\lvert\\psi_s\\rangle)_{s\\in I_d}$，是否存在分别作用于两个子系统的局部酉变换 $U,V$、指标集 $I_d$ 上的置换 $\\sigma$，以及满足 $|\\lambda_s|=1$ 的相位 $(\\lambda_s)_{s\\in I_d}$，使下式对每个 $s\\in I_d$ 都成立？\n$$\n(U\\otimes V)\\lvert\\psi_s\\rangle=\\lambda_s\\lvert B_{\\sigma(s)}\\rangle\n$$\n同一对局部酉变换作用于整组基向量。原文附录证明了两量子比特情形。所问是该命题是否在所有等局域维数下成立。",
+          "title": "每组最大纠缠基都与广义 Bell 基局部酉等价吗？",
+          "value": "这个问题考察由最大纠缠基定义的投影测量能否经局部酉变换统一化为一种标准形式，也确定了论文中两量子比特化约的适用范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Margherita Zuppardo",
+          "Ray Ganardi",
+          "Marek Miller",
+          "Somshubhro Bandyopadhyay",
+          "Tomasz Paterek"
+        ],
+        "locator": "Page two of the first arXiv version, Section One, subsection B, final sentence after Equation Six.",
+        "path": "README.md",
+        "prior_credit": "Zuppardo, Ganardi, Miller, Bandyopadhyay, and Paterek give the generalized Bell basis in Equation Six. Their Appendix Lemma One proves local unitary equivalence for two qubits, with basis-vector phases immaterial to the measurement projectors.",
+        "revision": "eab5ad8aba44e625f14b878dbc2c000fc8a5d7a7",
+        "sha256": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd"
+      },
+      "state": "preparing",
+      "target_digest": "c8e86982c21ab303bc083eacdfe86629d5161784a25ee448be95a62dd3cac612"
+    }
+  }
 }
