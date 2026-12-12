@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero lies outside the domain. Dimension one has exactly one label and one computational coordinate.",
+      "clause": "dimension_and_labels",
+      "conclusion": "At each dimension the Bell basis and later relabeling use the same set of ordered pair labels.",
+      "definitions": "The paired finite type contains all ordered pairs of indices from zero through the dimension minus one.",
+      "dependencies": "The product of the two finite index types has cardinality equal to the dimension squared.",
+      "hypotheses": "Positivity is explicit and makes the Bell normalization and modular shift meaningful.",
+      "nonvacuity": "Every positive dimension admits the Bell family exhibited in the paper, providing an actual admissible input.",
+      "quantifiers": "The universal binder takes every positive natural number as the common dimension of both factors.",
+      "scope_and_credit": "The common dimension and the paired label ranges come from the paragraph immediately after Equation Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the shift returns the sole index, and the exponential and inverse square root are both one.",
+      "clause": "generalized_bell_definition",
+      "conclusion": "A shifted coordinate has the inverse square root times the specified root of unity power. All other coordinates have amplitude zero.",
+      "definitions": "The first Bell label shifts the second coordinate modulo the dimension. The second label enters the positive exponential together with the first coordinate.",
+      "dependencies": "The real square root is cast to complex numbers. Complex exponentiation and natural number remainder implement the operations displayed in Equation Six.",
+      "hypotheses": "The positive dimension makes both the inverse square root and the division in the exponential well defined.",
+      "nonvacuity": "For every allowed dimension the Bell vector with both labels zero has the expected nonzero normalized diagonal coefficients.",
+      "quantifiers": "The definition gives one complex amplitude at every computational coordinate for every Bell label.",
+      "scope_and_credit": "Zuppardo and coauthors display the generalized basis in Equation Six and cite Bennett and coauthors for the generalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one still requires a unit vector and has no distinct labels to compare.",
+      "clause": "orthonormal_basis",
+      "conclusion": "A full size orthonormal family is an orthonormal basis of the tensor product by finite dimensional linear algebra.",
+      "definitions": "The two sums form the standard complex inner product by conjugating the first vector. The right hand side is the Kronecker delta.",
+      "dependencies": "Spanning follows from the cardinality of the label type and the dimension of the space of complex coefficient arrays.",
+      "hypotheses": "The diagonal equality imposes norm one, and the off diagonal equality imposes orthogonality. The number of vectors equals the joint dimension.",
+      "nonvacuity": "The Bell vectors are such a family by the distinct shifts and the sums of powers of the root of unity.",
+      "quantifiers": "For each allowed dimension the proposition ranges over every coefficient family and checks all ordered pairs of its labels.",
+      "scope_and_credit": "The opening paragraph of subsection B calls the inputs orthonormal bases. Appendix Lemma One uses this same hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the sole row condition agrees with the unit vector requirement.",
+      "clause": "maximal_entanglement",
+      "conclusion": "A normalized identity on the first factor characterizes maximal entanglement for pure states in equal local dimensions.",
+      "definitions": "The partial trace over the second factor sums each coefficient times the conjugate of the corresponding coefficient of the other row.",
+      "dependencies": "The pure state projector and the partial trace give the row sums. The normalization agrees with the inverse square root shown in Equation Forty Six.",
+      "hypotheses": "Orthonormality supplies unit norm. The reduced density entries must be the reciprocal dimension on the diagonal and zero elsewhere.",
+      "nonvacuity": "Every Bell vector has one entry of squared modulus equal to the reciprocal dimension in each row and uses distinct columns in distinct rows.",
+      "quantifiers": "For each basis vector the condition tests every ordered pair of first factor coordinates.",
+      "scope_and_credit": "The appendix uses coefficient matrices for maximal entanglement. The unit vector normalization in Equations Forty Two and Forty Six fixes their scale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one a local unitary is a single unit complex scalar, whose conjugate times itself is one.",
+      "clause": "local_unitary_witnesses",
+      "conclusion": "The conclusion requires a pair of local unitary changes of coordinates on the two factors.",
+      "definitions": "The adjoint times the matrix must be the identity, which characterizes unitarity for finite square complex matrices.",
+      "dependencies": "The imported library supplies multiplication, adjoints and identity matrices for finite complex coordinate arrays.",
+      "hypotheses": "Both witnesses act on a single factor of the prescribed dimension and satisfy the same unitarity test.",
+      "nonvacuity": "The identity satisfies both unitarity tests, and together with trivial relabeling and phases witnesses the Bell basis input.",
+      "quantifiers": "The conclusion chooses both matrices before quantifying over the action coordinates and basis labels.",
+      "scope_and_credit": "The paper explicitly describes a transformation of the basis as a whole by local unitaries in subsection B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the permutation is trivial and a unit phase accounts for the difference between two unit vectors.",
+      "clause": "common_action_relabeling_and_phases",
+      "conclusion": "The double sum is the tensor product action on the input vector. Every output coordinate is its phase times the corresponding relabeled Bell coordinate.",
+      "definitions": "The permutation is a bijection on ordered pair labels and each phase has squared modulus one, which is equivalent to unit modulus.",
+      "dependencies": "Finite sums give the action on both factors. Equality of rank one projectors of unit vectors is equivalent to equality up to a unit phase.",
+      "hypotheses": "Both matrices must be unitary, and the input basis must satisfy the orthonormality and normalized identity conditions.",
+      "nonvacuity": "The Bell basis satisfies the hypotheses and has the identity as a witness. Appendix Lemma One covers every admissible basis in dimension two.",
+      "quantifiers": "For each admissible input basis there exist two matrices, one permutation and a phase function. The universal labels and coordinates follow those choices.",
+      "scope_and_credit": "Equation One establishes the projector convention and Appendix Lemma One allows changes of vector phase. The final sentence after Equation Six asks for the whole basis reduction in general.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c56df8365a257e15adb813e040da103fe1ec0bc3362e9d672bf5e7d653bac4b",
+  "repository": "lean4human/L4H-20261212-020925-6A24-LocalUnitaryEquivalenceToTheGeneralizedBellBasis",
+  "reviewer_operation": "site-review-gI-YDuerpbjXdXOqlb4PTm9H--3WsR4-iba1QNrlII0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent review located the whole basis question in the final sentence after Equation Six on page two of the first arXiv version. Equation One establishes the rank one projector convention, and the opening paragraph of subsection B specifies a common local transformation of the whole basis. Equation Six fixes the normalization, exponent, labels and shifted coordinate. Appendix Lemma One and Equations Forty Two through Forty Eight support the coefficient and phase conventions and resolve the two qubit case. The frozen target checks equality for every vector after choosing the same local unitaries, a permutation and phases. The anchors cover the domain, both input conditions and the full output.",
+  "source_digest": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd",
+  "target_id": "proposition"
+}

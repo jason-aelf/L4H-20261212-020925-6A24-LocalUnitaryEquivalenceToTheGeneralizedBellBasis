@@ -24,6 +24,30 @@
           "value": "这个问题考察由最大纠缠基定义的投影测量能否经局部酉变换统一化为一种标准形式，也确定了论文中两量子比特化约的适用范围。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is outside the source domain. Dimension one gives a single unit vector up to phase. Dimension two agrees with Appendix Lemma One, with the same Bell basis up to relabeling and phases.",
+        "correspondence": {
+          "conclusion": "There is one unitary on each factor, one permutation of all labels and a unit modulus phase for each input vector. The coordinate equalities apply to every vector after making those choices.",
+          "correspondence": "The Bell amplitudes reproduce Equation Six. The sums in the conclusion expand the action on both factors and the relabeling and phases implement equivalence of the rank one measurement projectors.",
+          "definitions": "The displayed basis uses the inverse square root of the dimension, the positive exponential angle for the root of unity and a cyclic shift on the second factor. Finite row sums express the first reduced density.",
+          "hypotheses": "Both factors are complex Hilbert spaces of the same positive finite dimension. The input family is orthonormal at full cardinality and each vector has the normalized identity as its first reduced state.",
+          "reviewer": "site-review-gI-YDuerpbjXdXOqlb4PTm9H--3WsR4-iba1QNrlII0",
+          "scope": "The target registers the affirmative universal proposition tested by the question. The appendix resolves the two qubit case. The separate question about two qubit negativity concerns the value of a measurement optimization.",
+          "source_statement": "The last sentence of Section One, subsection B of the first arXiv version asks whether any maximally entangled basis can be transformed by local unitaries to the basis in Equation Six."
+        },
+        "dependencies": "Equation One gives the projectors, Equation Six gives the equal dimension Bell family and Appendix Lemma One supplies the coefficient and phase conventions. The representation in Lean uses Mathlib finite sums, complex numbers and matrices.",
+        "domains": "The dimension ranges over positive natural numbers. Labels are ordered pairs of finite indices and the vector amplitudes and phases are complex numbers.",
+        "evidence": {
+          "audit_sha256": "cfa9cc6660fd2189b4e4a579848669d895dcbf3263efe9f837d33704bb521027",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c56df8365a257e15adb813e040da103fe1ec0bc3362e9d672bf5e7d653bac4b"
+        },
+        "nonvacuity": "The generalized Bell family supplies admissible input bases in every positive dimension, since the cyclic shifts and root of unity phases give orthonormality and each reduced density is the normalized identity.",
+        "preparer": "site-publication-eab5ad8aba44e625f14b878dbc2c000fc8a5d7a7",
+        "reviewer": "site-review-gI-YDuerpbjXdXOqlb4PTm9H--3WsR4-iba1QNrlII0",
+        "source_sha256": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd",
+        "target_digest": "c8e86982c21ab303bc083eacdfe86629d5161784a25ee448be95a62dd3cac612"
+      },
       "source": {
         "authors": [
           "Margherita Zuppardo",
@@ -38,7 +62,7 @@
         "revision": "eab5ad8aba44e625f14b878dbc2c000fc8a5d7a7",
         "sha256": "6ba223b39e266561bdea2a7e54a8dabfbff12d98bf27dc6f8a27023c29cd9ecd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8e86982c21ab303bc083eacdfe86629d5161784a25ee448be95a62dd3cac612"
     }
   }
